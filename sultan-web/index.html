@@ -926,7 +926,7 @@ body.immersive-play .stage,body.immersive-play .stage.immersive-mode{padding:0!i
 .sultan-city-actions{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px;pointer-events:auto}
 .sultan-city-actions button{min-height:43px;border:1px solid rgba(237,194,111,.72);border-radius:10px;color:#ffebc9;background:linear-gradient(180deg,rgba(39,43,45,.97),rgba(9,12,16,.97));box-shadow:0 4px 14px rgba(0,0,0,.34);font:800 10px Cairo,sans-serif}
 .sultan-city-actions button span{font-size:15px;margin-inline-end:4px;color:#f2c975}
-.sultan-city-actions button.city-main-action{color:#38250c;background:linear-gradient(180deg,#f8d98d,#c89342);border-color:#ffe2a0}.sultan-city-actions button.city-main-action span{color:#57390f}
+.sultan-city-actions button.city-edit-active{background:linear-gradient(180deg,#ffe4a0,#d19a43);color:#33210a;border-color:#fff0be}.sultan-city-actions button.city-main-action{color:#38250c;background:linear-gradient(180deg,#f8d98d,#c89342);border-color:#ffe2a0}.sultan-city-actions button.city-main-action span{color:#57390f}
 .sultan-city-hint{position:absolute;z-index:3;top:57px;left:9px;right:70px;color:#fff0c7;text-shadow:0 2px 4px #1b160f;font-size:9px;pointer-events:none;opacity:.9}
 @media(max-width:420px){.sultan-city-view{min-height:540px}.sultan-city-chip{padding:6px 7px}.sultan-city-chip b{font-size:10px}.sultan-city-chip small{font-size:8px}.sultan-city-side{top:72px}.sultan-city-side button{width:45px;min-height:43px;font-size:8px}.sultan-quest-strip{font-size:8px}.sultan-quest-strip small{display:none}.sultan-city-actions button{min-height:40px;font-size:9px}}
 </style></head>
@@ -3800,7 +3800,7 @@ function handleMapClick(wx,wy){var hit=null,best=48;state.worldEntities.forEach(
 /* Sultan of the Desert — mobile city scene v1 */
 (function(){
 'use strict';
-var cityCam={x:0,y:0,zoom:1},cityImageCache={},cityCanvasCleanup=null;
+var cityCam={x:0,y:0,zoom:1},cityImageCache={},cityCanvasCleanup=null,cityEditMode=false,cityLayoutKey='sultan_web_city_layout_v1',cityLayout={};try{cityLayout=JSON.parse(localStorage.getItem(cityLayoutKey)||'{}')||{};}catch(e){cityLayout={};}function cityGetPos(k,d){var p=cityLayout[k];return p&&Number.isFinite(p.x)&&Number.isFinite(p.y)?p:d;}function cityPutPos(k,x,y){cityLayout[k]={x:x,y:y};}
 var cityPlotPoints=[[145,470],[265,415],[390,420],[555,415],[125,600],[260,590],[420,590],[575,610],[135,760],[280,760],[430,760],[590,770],[190,930],[355,930],[520,930],[655,930]];
 var cityBuildings=[
 {id:'palace',x:382,y:350,w:152,h:130},{id:'academy',x:555,y:470,w:118,h:104},
@@ -3824,7 +3824,7 @@ window.renderCityView=function(stage){
 };
 window.initSultanCityCanvas=function(){
  var canvas=document.getElementById('sultanCityCanvas');if(!canvas)return;
- var ctx=canvas.getContext('2d',{alpha:false}),w=0,h=0,dpr=1,hits=[],pointers=new Map(),down=null,moved=false,pinchStart=0,pinchZoom=1;
+ var ctx=canvas.getContext('2d',{alpha:false}),w=0,h=0,dpr=1,hits=[],pointers=new Map(),down=null,moved=false,pinchStart=0,pinchZoom=1,dragHit=null;
  var bg=new Image();bg.src=MOBILE_CITY_BACKDROP;var dw=768,dh=1152;
  function layout(){var r=canvas.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(1.7,window.devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw();}
  function trans(){var s=Math.max(w/dw,h/dh)*cityCam.zoom;return {s:s,x:(w-dw*s)/2+cityCam.x,y:(h-dh*s)/2+cityCam.y};}
@@ -3834,39 +3834,46 @@ window.initSultanCityCanvas=function(){
   if(bg.complete&&bg.naturalWidth)ctx.drawImage(bg,0,0,dw,dh);else{var g=ctx.createLinearGradient(0,0,0,dh);g.addColorStop(0,'#ddc18c');g.addColorStop(1,'#927047');ctx.fillStyle=g;ctx.fillRect(0,0,dw,dh);}
   cityBuildings.forEach(function(m){
    var level=state.buildings[m.id]||1,def=INNER_BUILDINGS.find(function(b){return b.id===m.id;});if(!def)return;
-   var busy=cityBusy(m.id,false,-1),selected=window.__sultanSelectedBuilding===m.id,im=cityImage(def.sprite);
-   ctx.save();ctx.fillStyle='rgba(42,30,18,.20)';ctx.beginPath();ctx.ellipse(m.x,m.y+24,m.w*.39,13,0,0,Math.PI*2);ctx.fill();
-   if(selected||busy){ctx.strokeStyle=busy?'#ffd36a':'#fff0b6';ctx.lineWidth=selected?3:2;ctx.setLineDash(selected?[]:[5,3]);ctx.beginPath();ctx.ellipse(m.x,m.y+11,m.w*.48,m.h*.37,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);}
-   if(im&&im.complete&&im.naturalWidth)ctx.drawImage(im,m.x-m.w/2,m.y-m.h/2,m.w,m.h);else{ctx.fillStyle='#9d7950';ctx.fillRect(m.x-25,m.y-25,50,42);}
-   tag(m.x,m.y+m.h*.33,cityLabel(m.id)+' · '+level,selected,busy);if(busy){ctx.fillStyle='#f5d37c';ctx.fillRect(m.x-26,m.y+m.h*.33+22,52,3);}ctx.restore();
-   hits.push({x:m.x,y:m.y,w:Math.max(72,m.w*.8),h:Math.max(68,m.h*.7),id:m.id,outer:false});
+   var pos=cityGetPos('b:'+m.id,{x:m.x,y:m.y}),bx=pos.x,by=pos.y,busy=cityBusy(m.id,false,-1),selected=window.__sultanSelectedBuilding===m.id,im=cityImage(def.sprite);
+   ctx.save();ctx.fillStyle='rgba(42,30,18,.20)';ctx.beginPath();ctx.ellipse(bx,by+24,m.w*.39,13,0,0,Math.PI*2);ctx.fill();
+   if(selected||busy){ctx.strokeStyle=busy?'#ffd36a':'#fff0b6';ctx.lineWidth=selected?3:2;ctx.setLineDash(selected?[]:[5,3]);ctx.beginPath();ctx.ellipse(bx,by+11,m.w*.48,m.h*.37,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);}
+   if(im&&im.complete&&im.naturalWidth)ctx.drawImage(im,bx-m.w/2,by-m.h/2,m.w,m.h);else{ctx.fillStyle='#9d7950';ctx.fillRect(bx-25,by-25,50,42);}
+   tag(bx,by+m.h*.33,cityLabel(m.id)+' · '+level,selected,busy);if(busy){ctx.fillStyle='#f5d37c';ctx.fillRect(m.x-26,m.y+m.h*.33+22,52,3);}ctx.restore();
+   hits.push({x:bx,y:by,w:Math.max(72,m.w*.8),h:Math.max(68,m.h*.7),id:m.id,outer:false});
   });
   state.outerPlots.forEach(function(plot,i){
-   var p=cityPlotPoints[i];if(!p)return;var def=plot.type?OUTER_TYPES.find(function(o){return o.id===plot.type;}):null;
+   var raw=cityPlotPoints[i];if(!raw)return;var p=cityGetPos('o:'+i,{x:raw[0],y:raw[1]}),def=plot.type?OUTER_TYPES.find(function(o){return o.id===plot.type;}):null;
    var busy=cityBusy('',true,i),im=def?cityImage(def.sprite):null,selected=window.__sultanSelectedPlot===i;
    ctx.save();
    if(def&&im&&im.complete&&im.naturalWidth){
-    ctx.fillStyle='rgba(45,31,18,.18)';ctx.beginPath();ctx.ellipse(p[0],p[1]+18,39,11,0,0,Math.PI*2);ctx.fill();
-    if(selected||busy){ctx.strokeStyle=busy?'#ffd36a':'#fff0b6';ctx.lineWidth=selected?3:2;ctx.beginPath();ctx.ellipse(p[0],p[1]+8,53,39,0,0,Math.PI*2);ctx.stroke();}
-    ctx.drawImage(im,p[0]-47,p[1]-37,94,75);tag(p[0],p[1]+39,tx(def.name)+' · '+plot.level,selected,busy);
+    ctx.fillStyle='rgba(45,31,18,.18)';ctx.beginPath();ctx.ellipse(p.x,p.y+18,39,11,0,0,Math.PI*2);ctx.fill();
+    if(selected||busy){ctx.strokeStyle=busy?'#ffd36a':'#fff0b6';ctx.lineWidth=selected?3:2;ctx.beginPath();ctx.ellipse(p.x,p.y+8,53,39,0,0,Math.PI*2);ctx.stroke();}
+    ctx.drawImage(im,p.x-47,p.y-37,94,75);tag(p.x,p.y+39,tx(def.name)+' · '+plot.level,selected,busy);
    }else{
-    ctx.fillStyle='rgba(40,32,22,.24)';ctx.beginPath();ctx.ellipse(p[0],p[1]+7,38,20,0,0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle=selected?'#ffe29a':'rgba(255,239,203,.76)';ctx.lineWidth=selected?3:1.5;ctx.setLineDash([4,3]);ctx.beginPath();ctx.ellipse(p[0],p[1]+5,37,20,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
-    ctx.fillStyle='#fff4d6';ctx.font='900 23px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+',p[0],p[1]+5);tag(p[0],p[1]+31,'أرض للبناء',selected,false);
+    ctx.fillStyle='rgba(40,32,22,.24)';ctx.beginPath();ctx.ellipse(p.x,p.y+7,38,20,0,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=selected?'#ffe29a':'rgba(255,239,203,.76)';ctx.lineWidth=selected?3:1.5;ctx.setLineDash([4,3]);ctx.beginPath();ctx.ellipse(p.x,p.y+5,37,20,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#fff4d6';ctx.font='900 23px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+',p.x,p.y+5);tag(p.x,p.y+31,'أرض للبناء',selected,false);
    }
-   ctx.restore();hits.push({x:p[0],y:p[1],w:88,h:74,outer:true,plotId:i});
+   ctx.restore();hits.push({x:p.x,y:p.y,w:88,h:74,outer:true,plotId:i});
   });
   ctx.restore();var shade=ctx.createLinearGradient(0,0,0,h);shade.addColorStop(0,'rgba(8,10,14,.20)');shade.addColorStop(.18,'rgba(8,10,14,0)');shade.addColorStop(.76,'rgba(8,10,14,0)');shade.addColorStop(1,'rgba(8,10,14,.25)');ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
  }
  bg.onload=draw;
  function hit(sx,sy){var t=trans(),x=(sx-t.x)/t.s,y=(sy-t.y)/t.s;for(var i=hits.length-1;i>=0;i--){var b=hits[i];if(Math.abs(x-b.x)<=b.w/2&&Math.abs(y-b.y)<=b.h/2)return b;}return null;}
- canvas.addEventListener('pointerdown',function(e){canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;if(pointers.size===1){down={x:e.clientX,y:e.clientY};canvas.dataset.lastX=e.clientX;canvas.dataset.lastY=e.clientY;}else if(pointers.size===2){var a=Array.from(pointers.values());pinchStart=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);pinchZoom=cityCam.zoom;moved=true;}});
- canvas.addEventListener('pointermove',function(e){if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size>=2){var a=Array.from(pointers.values()),d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(pinchStart>0)cityCam.zoom=Math.max(.88,Math.min(1.8,pinchZoom*d/pinchStart));moved=true;draw();return;}if(!down)return;var dx=e.clientX-Number(canvas.dataset.lastX),dy=e.clientY-Number(canvas.dataset.lastY);if(Math.abs(e.clientX-down.x)+Math.abs(e.clientY-down.y)>6)moved=true;if(moved){cityCam.x=Math.max(-220,Math.min(220,cityCam.x+dx));cityCam.y=Math.max(-260,Math.min(260,cityCam.y+dy));}canvas.dataset.lastX=e.clientX;canvas.dataset.lastY=e.clientY;if(moved)draw();});
- function end(e){var tap=pointers.size===1&&!moved&&down;if(tap){var r=canvas.getBoundingClientRect(),b=hit(e.clientX-r.left,e.clientY-r.top);if(b){if(b.outer)window.__sultanSelectedPlot=b.plotId;else window.__sultanSelectedBuilding=b.id;cityOpenHit(b);draw();}}pointers.delete(e.pointerId);if(pointers.size<2)pinchStart=0;if(!pointers.size){down=null;moved=false;}}
+ canvas.addEventListener('pointerdown',function(e){canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;if(pointers.size===1){down={x:e.clientX,y:e.clientY};var rr=canvas.getBoundingClientRect();dragHit=cityEditMode?hit(e.clientX-rr.left,e.clientY-rr.top):null;canvas.dataset.lastX=e.clientX;canvas.dataset.lastY=e.clientY;}else if(pointers.size===2){var a=Array.from(pointers.values());pinchStart=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);pinchZoom=cityCam.zoom;moved=true;}});
+ canvas.addEventListener('pointermove',function(e){if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size>=2){var a=Array.from(pointers.values()),d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(pinchStart>0)cityCam.zoom=Math.max(.88,Math.min(1.8,pinchZoom*d/pinchStart));moved=true;draw();return;}if(!down)return;var dx=e.clientX-Number(canvas.dataset.lastX),dy=e.clientY-Number(canvas.dataset.lastY);if(Math.abs(e.clientX-down.x)+Math.abs(e.clientY-down.y)>6)moved=true;if(moved&&cityEditMode&&dragHit&&pointers.size===1){var tr=trans(),rr=canvas.getBoundingClientRect(),wx=(e.clientX-rr.left-tr.x)/tr.s,wy=(e.clientY-rr.top-tr.y)/tr.s;cityPutPos(dragHit.outer?'o:'+dragHit.plotId:'b:'+dragHit.id,Math.max(45,Math.min(dw-45,wx)),Math.max(65,Math.min(dh-65,wy)));draw();return;}if(moved&&!cityEditMode){cityCam.x=Math.max(-220,Math.min(220,cityCam.x+dx));cityCam.y=Math.max(-260,Math.min(260,cityCam.y+dy));}canvas.dataset.lastX=e.clientX;canvas.dataset.lastY=e.clientY;if(moved)draw();});
+ function end(e){var tap=pointers.size===1&&!moved&&down;if(tap){var r=canvas.getBoundingClientRect(),b=hit(e.clientX-r.left,e.clientY-r.top);if(b){if(b.outer)window.__sultanSelectedPlot=b.plotId;else window.__sultanSelectedBuilding=b.id;if(!cityEditMode)cityOpenHit(b);else showToast('اسحب المبنى إلى مكان جديد ثم اترك إصبعك لحفظ موقعه','ok');draw();}}if(dragHit&&moved){try{localStorage.setItem(cityLayoutKey,JSON.stringify(cityLayout));}catch(e){}showToast('تم حفظ ترتيب المدينة','ok');}dragHit=null;pointers.delete(e.pointerId);if(pointers.size<2)pinchStart=0;if(!pointers.size){down=null;moved=false;}}
  canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);canvas.addEventListener('wheel',function(e){e.preventDefault();cityCam.zoom=Math.max(.88,Math.min(1.8,cityCam.zoom*(e.deltaY<0?1.08:.92)));draw();},{passive:false});
  if(window.ResizeObserver){var ro=new ResizeObserver(layout);ro.observe(canvas);cityCanvasCleanup=function(){if(canvas.isConnected)draw();else ro.disconnect();};}else{window.addEventListener('resize',layout,{passive:true});cityCanvasCleanup=draw;}layout();
 };
 })();
 
+
+window.toggleSultanCityEdit=function(){
+ cityEditMode=!cityEditMode;
+ var b=document.getElementById('sultanEditButton');
+ if(b){b.classList.toggle('city-edit-active',cityEditMode);b.innerHTML=cityEditMode?'<span>✓</span> إنهاء الترتيب':'<span>✥</span> ترتيب المباني';}
+ showToast(cityEditMode?'وضع الترتيب: اسحب أي مبنى إلى مكان جديد':'تم إنهاء وضع الترتيب','ok');
+};
 </script></body>
 </html>
