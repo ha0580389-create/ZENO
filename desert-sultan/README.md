@@ -5,21 +5,19 @@ This directory stores **static game configuration only** for the Desert Sultan 4
 ## Repository and branch
 - Repository: `ha0580389-create/ZENO`
 - Dedicated branch: `desert-sultan-data`
-- Main branch is left unchanged.
-- `LEONIDA-HQ` is not used.
+- The repository's `main` branch is unchanged.
+- The `LEONIDA-HQ` repository was not used or modified.
 
 ## Files
 - `data/game-config.v1.json`: bilingual definitions for resources, buildings, troop branches, research, talents, heroes, gear, quests, initial seed values, and world entities.
-- `load-config.js`: small read-only browser loader for this JSON file.
+- `load-config.js`: read-only browser loader for this JSON file.
+- The connected HTML copy calls the same loader logic at startup. The original uploaded HTML is kept unchanged, including embedded WebP artwork. The connected copy keeps the embedded data as an offline fallback and does not overwrite an existing local player save.
 
-## Use
-The original HTML remains the game client and retains its embedded WebP art. This repository is a separate configuration source; it does not replace or compress the original game file. The loader is provided separately and should be integrated into the HTML only after a deliberate compatibility test.
-
-Raw JSON URL:
+## Raw JSON URL
 `https://raw.githubusercontent.com/ha0580389-create/ZENO/desert-sultan-data/desert-sultan/data/game-config.v1.json`
 
-## Important security boundary
-This repository is public. Do not store player accounts, private saves, passwords, API tokens, or other personal data here. The loader only reads public configuration. Persistent per-player saves require an authenticated server/database; never place a GitHub write token in browser HTML.
+## Security boundary
+This repository is public. Do not store player accounts, private saves, passwords, API tokens, or other personal data here. The loader reads public configuration only. Per-player cloud saves require a protected backend/database; never place a GitHub write token in browser HTML.
 
 ## Source notes
-The JSON was transcribed from the uploaded source file `desert_sultan_4x_historical_slg.html`. A source note is retained for the visible mismatch in quest q2: the displayed text says 100 troops, while the executable check in the source compares total troops with 220.
+The JSON was transcribed from the uploaded source file `desert_sultan_4x_historical_slg.html`. Quest q2 retains the original implementation detail: its displayed text says 100 troops, while its executable condition checks whether total troops are at least 220.
