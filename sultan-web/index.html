@@ -3818,7 +3818,7 @@ window.renderCityView=function(stage){
  '<div class="sultan-city-topline"><div class="sultan-city-chip"><span class="chip-crest">♛</span><span><b>مملكة سلطان الصحراء</b><small>القصر الملكي · المستوى '+state.buildings.palace+'</small></span></div><div class="sultan-city-chip power-chip"><b>'+fmt(getPlayerPower())+'</b><small>القوة العسكرية</small></div></div>'+
  '<div class="sultan-city-side"><button onclick="openWishingWell()"><i>✦</i><span>الأمنيات</span></button><button onclick="openReportsModal()"><i>▤</i><span>التقارير</span></button><button onclick="openBagModal()"><i>▣</i><span>الحقيبة</span></button></div>'+
  '<div class="sultan-city-bottom"><div class="sultan-quest-strip"><strong>مهمتك</strong><span>'+(quest?tx(quest.text):'اكتملت مهام الفصل')+'</span><small>🏰 '+controlled+' قلاع تحت سيطرتك</small></div>'+
- '<div class="sultan-city-actions"><button class="city-main-action" onclick="openCityBuildingsModal()"><span>▦</span> إدارة المدينة</button><button onclick="harvestAll()"><span>✧</span> جمع الموارد</button><button onclick="switchView(\'world\')"><span>◉</span> خريطة العالم</button></div></div>'+
+ '<div class="sultan-city-actions"><button class="city-main-action" onclick="openCityBuildingsModal()"><span>▦</span> إدارة المدينة</button><button onclick="harvestAll()"><span>✧</span> جمع الموارد</button><button onclick="toggleSultanCityEdit()" id="sultanEditButton"><span>✥</span> ترتيب المباني</button><button onclick="switchView(\'world\')"><span>◉</span> خريطة العالم</button></div></div>'+
  '<div class="sultan-city-hint">اضغط على أي مبنى لإدارته أو ترقيته · اسحب لتحريك المدينة وكبّر بإصبعين</div></section>';
  initSultanCityCanvas();
 };
