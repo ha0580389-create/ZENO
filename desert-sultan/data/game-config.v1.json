@@ -1,0 +1,1928 @@
+{
+  "schemaVersion": 1,
+  "game": {
+    "id": "desert-sultan-4x",
+    "title": {
+      "ar": "سلطان الصحراء",
+      "en": "Desert Sultan"
+    },
+    "subtitle": {
+      "ar": "لعبة استراتيجية تاريخية 4X",
+      "en": "4X Historical Strategy Game"
+    },
+    "sourceHtml": "desert_sultan_4x_historical_slg.html",
+    "sourceBytes": 367477,
+    "note": "بيانات ثابتة مستخرجة من تعريفات اللعبة الأصلية؛ لا يتضمن هذا الملف صور WebP المضمنة أو كود اللعبة."
+  },
+  "map": {
+    "width": 1200,
+    "height": 1200,
+    "center": {
+      "x": 600,
+      "y": 600
+    },
+    "zones": [
+      {
+        "id": 1,
+        "name": {
+          "ar": "الحلقة الخارجية",
+          "en": "Outer Ring"
+        }
+      },
+      {
+        "id": 2,
+        "name": {
+          "ar": "الحلقة الوسطى",
+          "en": "Middle Ring"
+        }
+      },
+      {
+        "id": 3,
+        "name": {
+          "ar": "الأرض السوداء والعرش",
+          "en": "Black Land & Throne"
+        }
+      }
+    ]
+  },
+  "resources": {
+    "definitions": [
+      {
+        "id": "food",
+        "name": {
+          "ar": "الطعام",
+          "en": "Food"
+        }
+      },
+      {
+        "id": "wood",
+        "name": {
+          "ar": "الخشب",
+          "en": "Wood"
+        }
+      },
+      {
+        "id": "iron",
+        "name": {
+          "ar": "الحديد",
+          "en": "Iron"
+        }
+      },
+      {
+        "id": "silver",
+        "name": {
+          "ar": "الفضة",
+          "en": "Silver"
+        }
+      },
+      {
+        "id": "gold",
+        "name": {
+          "ar": "الذهب",
+          "en": "Gold"
+        }
+      },
+      {
+        "id": "honor",
+        "name": {
+          "ar": "الشرف",
+          "en": "Honor"
+        }
+      }
+    ],
+    "baseProductionPerHour": {
+      "food": 400,
+      "wood": 400,
+      "iron": 80,
+      "silver": 40
+    },
+    "outerPlotProduction": {
+      "basePerHour": 650,
+      "levelMultiplier": 1.28,
+      "formula": "basePerHour * levelMultiplier^(level-1)"
+    }
+  },
+  "buildings": {
+    "inner": [
+      {
+        "id": "palace",
+        "sprite": "bld_palace",
+        "name": {
+          "ar": "قصر الملك",
+          "en": "Royal Palace"
+        },
+        "desc": {
+          "ar": "المحور الرئيسي؛ يحدد الحد الأقصى لمستوى جميع المباني وسعة المسير (+2,500 لكل مستوى).",
+          "en": "Central hub; caps all other buildings and adds +2,500 base March Size per level."
+        }
+      },
+      {
+        "id": "wall",
+        "sprite": "bld_wall",
+        "name": {
+          "ar": "سور المدينة",
+          "en": "City Wall"
+        },
+        "desc": {
+          "ar": "يحمي المدينة ويزيد صحة السور وسعة الفخاخ ومكافأة الحامية. شرط أساسي لترقية القصر.",
+          "en": "Protects the city; increases Wall HP, Trap Capacity, and Garrison defense. Required for Palace upgrades."
+        }
+      },
+      {
+        "id": "academy",
+        "sprite": "bld_academy",
+        "name": {
+          "ar": "دار الحكمة (الأكاديمية)",
+          "en": "Academy"
+        },
+        "desc": {
+          "ar": "تبحث التقنيات الاقتصادية والعسكرية والدفاعية والطبية (+1.5% سرعة بحث لكل مستوى).",
+          "en": "Researches Economy, Military, Defense, and Medical tech (+1.5% Research Speed per level)."
+        }
+      },
+      {
+        "id": "barracks",
+        "sprite": "bld_barracks",
+        "name": {
+          "ar": "ثكنة المشاة",
+          "en": "Infantry Barracks"
+        },
+        "desc": {
+          "ar": "تدرب حملة الدروع والرماح والحرس الملكي. قوية ضد الفرسان (+25%).",
+          "en": "Trains Shield-bearers, Spearmen, and Guardsmen. Strong vs Cavalry (+25%)."
+        }
+      },
+      {
+        "id": "stables",
+        "sprite": "bld_tent",
+        "name": {
+          "ar": "إسطبل الفرسان",
+          "en": "Cavalry Stables"
+        },
+        "desc": {
+          "ar": "تدرب الفرسان والجمالة السريعة. قوية ضد الرماة ومعدات الحصار (+25%).",
+          "en": "Trains Light Raiders, Lancers, and Camel Riders. Strong vs Archers & Siege (+25%)."
+        }
+      },
+      {
+        "id": "archery",
+        "sprite": "watchtower",
+        "name": {
+          "ar": "ميدان الرماية",
+          "en": "Archery Range"
+        },
+        "desc": {
+          "ar": "تدرب الرماة والنشابين. قوية ضد المشاة (+25%) بضربات حرجة عالية.",
+          "en": "Trains Bowmen, Crossbowmen, and Marksmen. Strong vs Infantry (+25%)."
+        }
+      },
+      {
+        "id": "siege",
+        "sprite": "unit_siege",
+        "name": {
+          "ar": "ورشة الحصار",
+          "en": "Siege Workshop"
+        },
+        "desc": {
+          "ar": "تصنع كباش الحصار والمنجنيق وفخاخ السور. أعلى حمولة نهب وقوية ضد الأسوار.",
+          "en": "Constructs Rams, Catapults, Trebuchets & Wall Traps. Highest loot load."
+        }
+      },
+      {
+        "id": "embassy",
+        "sprite": "bld_embassy",
+        "name": {
+          "ar": "دار السفارات",
+          "en": "Embassy"
+        },
+        "desc": {
+          "ar": "تزيد سعة تعزيزات التحالف وعدد مساعدات التحالف (حتى 30 مساعدة).",
+          "en": "Increases Allied Reinforcement Capacity and Alliance Help slots (up to 30)."
+        }
+      },
+      {
+        "id": "warhall",
+        "sprite": "bld_warhall",
+        "name": {
+          "ar": "قاعة التحالفات (الحشد)",
+          "en": "War Hall (Rally)"
+        },
+        "desc": {
+          "ar": "تمكنك من إطلاق حشود التحالف المنسقة ضد قلاع الأعداء والعرش الملكي.",
+          "en": "Initiates coordinated Alliance Rallies against enemy castles and the Royal Throne."
+        }
+      },
+      {
+        "id": "warehouse",
+        "sprite": "bld_warehouse",
+        "name": {
+          "ar": "الخزينة والمستودع",
+          "en": "Warehouse"
+        },
+        "desc": {
+          "ar": "تحمي مواردك المخزنة من النهب عند تعرض المدينة للهجوم.",
+          "en": "Protects stored Food, Wood, Iron, and Silver from enemy plunder."
+        }
+      },
+      {
+        "id": "watchtower",
+        "sprite": "watchtower",
+        "name": {
+          "ar": "برج المراقبة",
+          "en": "Watchtower"
+        },
+        "desc": {
+          "ar": "يكشف تفاصيل الجيوش القادمة وتكوين الأعداء وقوة قادتهم.",
+          "en": "Detects incoming marches, enemy troop compositions, and commander stats."
+        }
+      },
+      {
+        "id": "blacksmith",
+        "sprite": "bld_ironmine",
+        "name": {
+          "ar": "الحدادة الملكية",
+          "en": "Blacksmith (Forge)"
+        },
+        "desc": {
+          "ar": "تصنع عتاد السلطان من المواد وتدمج الأحجار الكريمة.",
+          "en": "Forges Lord Equipment across 6 quality tiers to boost global stats."
+        }
+      },
+      {
+        "id": "market",
+        "sprite": "bld_market",
+        "name": {
+          "ar": "السوق التجاري",
+          "en": "Trading Post"
+        },
+        "desc": {
+          "ar": "تبادل الموارد وقوافل التجارة مع الحلفاء بضريبة منخفضة.",
+          "en": "Trades resources and sends caravans to allies with reduced tax."
+        }
+      },
+      {
+        "id": "wishingwell",
+        "sprite": "bld_silvermine",
+        "name": {
+          "ar": "بئر الأمنيات",
+          "en": "Wishing Well"
+        },
+        "desc": {
+          "ar": "يمنح أمنيات يومية مجانية لمضاعفة الموارد بفرصة ضربة حرجة 2× أو 5×!",
+          "en": "Grants daily free resource wishes with 2x or 5x critical proc chance!"
+        }
+      }
+    ],
+    "outerTypes": [
+      {
+        "id": "farm",
+        "sprite": "bld_farm",
+        "name": {
+          "ar": "مزرعة قمح",
+          "en": "Farm"
+        },
+        "resource": "food",
+        "unlockPalace": 1,
+        "maxCount": 8,
+        "desc": {
+          "ar": "تنتج الطعام كل ساعة. (ملاحظة: إذا وصل الطعام لـ 0 لا تموت القوات).",
+          "en": "Produces Food/hr. (Rule: Troops never desert if stored Food hits 0)."
+        }
+      },
+      {
+        "id": "sawmill",
+        "sprite": "bld_sawmill",
+        "name": {
+          "ar": "منشرة خشب",
+          "en": "Sawmill"
+        },
+        "resource": "wood",
+        "unlockPalace": 1,
+        "maxCount": 8,
+        "desc": {
+          "ar": "تنتج الخشب الأساسي للمباني ومعدات الحصار.",
+          "en": "Produces Wood required for buildings and siege engines."
+        }
+      },
+      {
+        "id": "ironmine",
+        "sprite": "bld_ironmine",
+        "name": {
+          "ar": "منجم حديد",
+          "en": "Iron Mine"
+        },
+        "resource": "iron",
+        "unlockPalace": 3,
+        "maxCount": 6,
+        "desc": {
+          "ar": "ينتج الحديد للعتاد وقوات المستوى المتوسط والعالي.",
+          "en": "Produces Iron for armor, weapons, and mid-to-late tier troops."
+        }
+      },
+      {
+        "id": "silvermine",
+        "sprite": "bld_silvermine",
+        "name": {
+          "ar": "منجم فضة",
+          "en": "Silver Mine"
+        },
+        "resource": "silver",
+        "unlockPalace": 5,
+        "maxCount": 6,
+        "desc": {
+          "ar": "ينتج الفضة النادرة للأبحاث المتقدمة وقوات النخبة.",
+          "en": "Produces scarce Silver for high-tier research and elite units."
+        }
+      },
+      {
+        "id": "tent",
+        "sprite": "bld_tent",
+        "name": {
+          "ar": "خيمة عسكرية",
+          "en": "Military Tent"
+        },
+        "resource": null,
+        "unlockPalace": 1,
+        "maxCount": 8,
+        "desc": {
+          "ar": "تزيد سعة التدريب الدفعية وسرعة التدريب (+3% لكل مستوى).",
+          "en": "Increases batch Training Capacity and global Training Speed (+3%/lv)."
+        }
+      },
+      {
+        "id": "hospital",
+        "sprite": "bld_hospital",
+        "name": {
+          "ar": "مستشفى المملكة",
+          "en": "Hospital"
+        },
+        "resource": null,
+        "unlockPalace": 1,
+        "maxCount": 8,
+        "desc": {
+          "ar": "يزيد سعة الجرحى لإنقاذ قواتك من الموت الدائم في الدفاع والمعارك.",
+          "en": "Expands Wounded Capacity so damaged troops recover instead of dying."
+        }
+      }
+    ]
+  },
+  "troopBranches": [
+    {
+      "id": "inf",
+      "building": "barracks",
+      "sprite": "unit_inf",
+      "name": {
+        "ar": "المشاة",
+        "en": "Infantry"
+      },
+      "strongAgainst": "cav",
+      "weakAgainst": "arch",
+      "role": {
+        "ar": "خط أمامي مدرع — قوي ضد الفرسان (+25%)",
+        "en": "Frontline Tank — Strong vs Cavalry (+25%)"
+      },
+      "baseAtk": 14,
+      "baseDef": 22,
+      "baseHp": 32,
+      "load": 12,
+      "speed": 1,
+      "tiers": [
+        {
+          "tier": 1,
+          "palaceRequired": 1,
+          "name": {
+            "ar": "جندي مشاة T1",
+            "en": "T1 Footman"
+          }
+        },
+        {
+          "tier": 2,
+          "palaceRequired": 3,
+          "name": {
+            "ar": "حامل درع T2",
+            "en": "T2 Shield-Bearer"
+          }
+        },
+        {
+          "tier": 3,
+          "palaceRequired": 6,
+          "name": {
+            "ar": "رماح النخبة T3",
+            "en": "T3 Elite Spearman"
+          }
+        },
+        {
+          "tier": 4,
+          "palaceRequired": 10,
+          "name": {
+            "ar": "حرس السلطان T4",
+            "en": "T4 Royal Guard"
+          }
+        },
+        {
+          "tier": 5,
+          "palaceRequired": 14,
+          "name": {
+            "ar": "مبارز مدرع T5",
+            "en": "T5 Heavy Swordsman"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cav",
+      "building": "stables",
+      "sprite": "unit_cav",
+      "name": {
+        "ar": "الفرسان",
+        "en": "Cavalry"
+      },
+      "strongAgainst": "arch",
+      "weakAgainst": "inf",
+      "role": {
+        "ar": "هجوم خاطف — قوي ضد الرماة والحصار (+25%)",
+        "en": "Fast Flanking — Strong vs Archers & Siege (+25%)"
+      },
+      "baseAtk": 20,
+      "baseDef": 15,
+      "baseHp": 24,
+      "load": 14,
+      "speed": 1.45,
+      "tiers": [
+        {
+          "tier": 1,
+          "palaceRequired": 1,
+          "name": {
+            "ar": "فارس كشاف T1",
+            "en": "T1 Cavalry Scout"
+          }
+        },
+        {
+          "tier": 2,
+          "palaceRequired": 3,
+          "name": {
+            "ar": "راكب جمال T2",
+            "en": "T2 Camel Rider"
+          }
+        },
+        {
+          "tier": 3,
+          "palaceRequired": 6,
+          "name": {
+            "ar": "فارس سيف T3",
+            "en": "T3 Sword Cavalry"
+          }
+        },
+        {
+          "tier": 4,
+          "palaceRequired": 10,
+          "name": {
+            "ar": "رمّاح مدرع T4",
+            "en": "T4 Heavy Lancer"
+          }
+        },
+        {
+          "tier": 5,
+          "palaceRequired": 14,
+          "name": {
+            "ar": "فرسان المماليك T5",
+            "en": "T5 Mamluk Knight"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arch",
+      "building": "archery",
+      "sprite": "unit_arch",
+      "name": {
+        "ar": "الرماة",
+        "en": "Archers"
+      },
+      "strongAgainst": "inf",
+      "weakAgainst": "cav",
+      "role": {
+        "ar": "ضرر بعيد المدى — قوي ضد المشاة (+25%)",
+        "en": "Ranged DPS — Strong vs Infantry (+25%)"
+      },
+      "baseAtk": 24,
+      "baseDef": 11,
+      "baseHp": 18,
+      "load": 10,
+      "speed": 1.05,
+      "tiers": [
+        {
+          "tier": 1,
+          "palaceRequired": 1,
+          "name": {
+            "ar": "رامي سهام T1",
+            "en": "T1 Bowman"
+          }
+        },
+        {
+          "tier": 2,
+          "palaceRequired": 3,
+          "name": {
+            "ar": "رامي نشاب T2",
+            "en": "T2 Crossbowman"
+          }
+        },
+        {
+          "tier": 3,
+          "palaceRequired": 6,
+          "name": {
+            "ar": "قناص الصحراء T3",
+            "en": "T3 Desert Marksman"
+          }
+        },
+        {
+          "tier": 4,
+          "palaceRequired": 10,
+          "name": {
+            "ar": "رامي السهام النارية T4",
+            "en": "T4 Fire Archer"
+          }
+        },
+        {
+          "tier": 5,
+          "palaceRequired": 14,
+          "name": {
+            "ar": "نخبة القوس المركب T5",
+            "en": "T5 Composite Elite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "siege",
+      "building": "siege",
+      "sprite": "unit_siege",
+      "name": {
+        "ar": "معدات الحصار",
+        "en": "Siege Engines"
+      },
+      "strongAgainst": "wall",
+      "weakAgainst": "cav",
+      "role": {
+        "ar": "تحطيم الأسوار وحمولة نهب ضخمة (+25% ضد الأسوار)",
+        "en": "Wall Breaker & Massive Loot Load (+25% vs Walls)"
+      },
+      "baseAtk": 26,
+      "baseDef": 14,
+      "baseHp": 22,
+      "load": 36,
+      "speed": 0.72,
+      "tiers": [
+        {
+          "tier": 1,
+          "palaceRequired": 1,
+          "name": {
+            "ar": "كبش حصار T1",
+            "en": "T1 Battering Ram"
+          }
+        },
+        {
+          "tier": 2,
+          "palaceRequired": 4,
+          "name": {
+            "ar": "منجنيق خفيف T2",
+            "en": "T2 Light Catapult"
+          }
+        },
+        {
+          "tier": 3,
+          "palaceRequired": 7,
+          "name": {
+            "ar": "منجنيق ناري T3",
+            "en": "T3 Heavy Catapult"
+          }
+        },
+        {
+          "tier": 4,
+          "palaceRequired": 11,
+          "name": {
+            "ar": "مقلاع ملكي T4",
+            "en": "T4 Royal Trebuchet"
+          }
+        },
+        {
+          "tier": 5,
+          "palaceRequired": 15,
+          "name": {
+            "ar": "برج حصار عملاق T5",
+            "en": "T5 Siege Tower"
+          }
+        }
+      ]
+    }
+  ],
+  "technology": {
+    "economy": {
+      "name": {
+        "ar": "الاقتصاد",
+        "en": "Economy"
+      },
+      "items": [
+        {
+          "id": "eco_prod",
+          "name": {
+            "ar": "الري المتطور",
+            "en": "Advanced Irrigation"
+          },
+          "desc": {
+            "ar": "+10% إنتاج الموارد لكل مستوى",
+            "en": "+10% Resource Output/lv"
+          },
+          "max": 10,
+          "stat": "prodPct",
+          "value": 10
+        },
+        {
+          "id": "eco_gather",
+          "name": {
+            "ar": "قوافل الجمع",
+            "en": "Gathering Caravans"
+          },
+          "desc": {
+            "ar": "+12% سرعة الجمع من الخريطة",
+            "en": "+12% World Gathering Speed"
+          },
+          "max": 10,
+          "stat": "gatherPct",
+          "value": 12
+        },
+        {
+          "id": "eco_vault",
+          "name": {
+            "ar": "أقبية محصنة",
+            "en": "Fortified Vaults"
+          },
+          "desc": {
+            "ar": "+15% سعة حماية المستودع",
+            "en": "+15% Warehouse Protection"
+          },
+          "max": 10,
+          "stat": "vaultPct",
+          "value": 15
+        }
+      ]
+    },
+    "military": {
+      "name": {
+        "ar": "العسكرية",
+        "en": "Military"
+      },
+      "items": [
+        {
+          "id": "mil_atk",
+          "name": {
+            "ar": "تشكيلات الهجوم",
+            "en": "Assault Formations"
+          },
+          "desc": {
+            "ar": "+6% هجوم جميع القوات",
+            "en": "+6% All Troop ATK"
+          },
+          "max": 10,
+          "stat": "atkPct",
+          "value": 6
+        },
+        {
+          "id": "mil_def",
+          "name": {
+            "ar": "دروع فولاذية",
+            "en": "Steel Plating"
+          },
+          "desc": {
+            "ar": "+6% دفاع وصحة القوات",
+            "en": "+6% All Troop DEF & HP"
+          },
+          "max": 10,
+          "stat": "defPct",
+          "value": 6
+        },
+        {
+          "id": "mil_march",
+          "name": {
+            "ar": "قيادة الفيالق",
+            "en": "Legion Command"
+          },
+          "desc": {
+            "ar": "+1 مسير متزامن (حتى 5 مسيرات)",
+            "en": "+1 Simultaneous March Slot (max 5)"
+          },
+          "max": 4,
+          "stat": "marchSlots",
+          "value": 1
+        },
+        {
+          "id": "mil_speed",
+          "name": {
+            "ar": "الزحف السريع",
+            "en": "Forced March"
+          },
+          "desc": {
+            "ar": "+8% سرعة حركة الجيش بالخريطة",
+            "en": "+8% Map March Speed"
+          },
+          "max": 10,
+          "stat": "marchSpeedPct",
+          "value": 8
+        }
+      ]
+    },
+    "defense": {
+      "name": {
+        "ar": "دفاع المدينة",
+        "en": "City Defense"
+      },
+      "items": [
+        {
+          "id": "def_traps",
+          "name": {
+            "ar": "الزيت المغلي والسهام النارية",
+            "en": "Boiling Oil & Fire Arrows"
+          },
+          "desc": {
+            "ar": "+10% دفاع الحامية والأسوار",
+            "en": "+10% Garrison & Wall Defense"
+          },
+          "max": 10,
+          "stat": "garrisonPct",
+          "value": 10
+        },
+        {
+          "id": "def_dr",
+          "name": {
+            "ar": "تحصين الأبراج",
+            "en": "Fortified Bastions"
+          },
+          "desc": {
+            "ar": "+3% تقليل الضرر المستلم",
+            "en": "+3% Damage Reduction"
+          },
+          "max": 8,
+          "stat": "dmgRedPct",
+          "value": 3
+        }
+      ]
+    },
+    "medical": {
+      "name": {
+        "ar": "التحالف والطب",
+        "en": "Alliance & Medical"
+      },
+      "items": [
+        {
+          "id": "med_hosp",
+          "name": {
+            "ar": "أجنحة الطوارئ",
+            "en": "Field Hospitals"
+          },
+          "desc": {
+            "ar": "+15% سعة المستشفى للجرحى",
+            "en": "+15% Hospital Capacity"
+          },
+          "max": 10,
+          "stat": "hospPct",
+          "value": 15
+        },
+        {
+          "id": "med_heal",
+          "name": {
+            "ar": "الأعشاب الطبية",
+            "en": "Herbal Alchemy"
+          },
+          "desc": {
+            "ar": "+10% سرعة علاج الجرحى",
+            "en": "+10% Healing Speed"
+          },
+          "max": 10,
+          "stat": "healSpeedPct",
+          "value": 10
+        },
+        {
+          "id": "med_rally",
+          "name": {
+            "ar": "راية الحشد",
+            "en": "Rally Banner"
+          },
+          "desc": {
+            "ar": "+8% قوة هجوم حشود التحالف",
+            "en": "+8% Alliance Rally ATK"
+          },
+          "max": 10,
+          "stat": "rallyAtkPct",
+          "value": 8
+        }
+      ]
+    }
+  },
+  "talents": {
+    "war": {
+      "name": {
+        "ar": "شجرة الحرب",
+        "en": "War Branch"
+      },
+      "activeSkill": {
+        "id": "total_mob",
+        "name": {
+          "ar": "التعبئة الشاملة",
+          "en": "Total Mobilization"
+        },
+        "desc": {
+          "ar": "+15% سعة المسير وهجوم القوات لمدة 10 دقائق",
+          "en": "+15% March Capacity & ATK for 10 min"
+        },
+        "cooldownSeconds": 300
+      },
+      "nodes": [
+        {
+          "id": "w_atk",
+          "name": {
+            "ar": "شراسة الهجوم",
+            "en": "Fierce Assault"
+          },
+          "max": 10,
+          "desc": {
+            "ar": "+4% هجوم القوات/نقطة",
+            "en": "+4% Troop ATK/pt"
+          }
+        },
+        {
+          "id": "w_hp",
+          "name": {
+            "ar": "صمود الأبطال",
+            "en": "Iron Will"
+          },
+          "max": 10,
+          "desc": {
+            "ar": "+4% صحة ودفاع القوات/نقطة",
+            "en": "+4% Troop HP & DEF/pt"
+          }
+        },
+        {
+          "id": "w_cap",
+          "name": {
+            "ar": "توسيع المسير",
+            "en": "March Expansion"
+          },
+          "max": 10,
+          "desc": {
+            "ar": "+1,000 سعة مسير/نقطة",
+            "en": "+1,000 March Cap/pt"
+          }
+        }
+      ]
+    },
+    "dev": {
+      "name": {
+        "ar": "شجرة التطوير",
+        "en": "Development Branch"
+      },
+      "activeSkill": {
+        "id": "instant_harvest",
+        "name": {
+          "ar": "الحصاد الفوري",
+          "en": "Instant Harvest"
+        },
+        "desc": {
+          "ar": "يمنحك فوراً إنتاج 5 ساعات من موارد المدينة!",
+          "en": "Immediately grants 5 hours of city resource output!"
+        },
+        "cooldownSeconds": 240
+      },
+      "nodes": [
+        {
+          "id": "d_build",
+          "name": {
+            "ar": "البناء السريع",
+            "en": "Master Builder"
+          },
+          "max": 10,
+          "desc": {
+            "ar": "+5% سرعة البناء/نقطة",
+            "en": "+5% Build Speed/pt"
+          }
+        },
+        {
+          "id": "d_res",
+          "name": {
+            "ar": "الوفرة الاقتصادية",
+            "en": "Economic Boom"
+          },
+          "max": 10,
+          "desc": {
+            "ar": "+6% إنتاج الموارد/نقطة",
+            "en": "+6% Resource Output/pt"
+          }
+        },
+        {
+          "id": "d_tech",
+          "name": {
+            "ar": "الحكمة السريعة",
+            "en": "Scholarly Mind"
+          },
+          "max": 10,
+          "desc": {
+            "ar": "+5% سرعة البحث/نقطة",
+            "en": "+5% Research Speed/pt"
+          }
+        }
+      ]
+    },
+    "support": {
+      "name": {
+        "ar": "شجرة الدعم",
+        "en": "Support Branch"
+      },
+      "activeSkill": {
+        "id": "stamina_surge",
+        "name": {
+          "ar": "اندفاع الطاقة",
+          "en": "Stamina Surge"
+        },
+        "desc": {
+          "ar": "يستعيد فوراً +30 نقطة طاقة (AP) لصيد الوحوش",
+          "en": "Instantly restores +30 Action Points (AP)"
+        },
+        "cooldownSeconds": 240
+      },
+      "nodes": [
+        {
+          "id": "s_train",
+          "name": {
+            "ar": "التجنيد المكثف",
+            "en": "Rapid Conscription"
+          },
+          "max": 10,
+          "desc": {
+            "ar": "+6% سرعة تدريب القوات/نقطة",
+            "en": "+6% Training Speed/pt"
+          }
+        },
+        {
+          "id": "s_hosp",
+          "name": {
+            "ar": "الإسعاف الملكي",
+            "en": "Royal Medics"
+          },
+          "max": 10,
+          "desc": {
+            "ar": "+8% سعة المستشفى/نقطة",
+            "en": "+8% Hospital Cap/pt"
+          }
+        }
+      ]
+    }
+  },
+  "heroes": [
+    {
+      "id": "hero_1",
+      "sprite": "hero_1",
+      "rarity": "Legendary",
+      "color": "#fbbf24",
+      "name": {
+        "ar": "السلطان المنصور",
+        "en": "Sultan Al-Mansur"
+      },
+      "specialty": {
+        "ar": "قائد المشاة والحصار",
+        "en": "Infantry & Siege Commander"
+      },
+      "skillName": {
+        "ar": "درع الخلافة",
+        "en": "Shield of the Sultanate"
+      },
+      "skillDesc": {
+        "ar": "كل 3 جولات: ضرر مضاعف 1.35× + زيادة دفاع المشاة",
+        "en": "Every 3 rounds: 1.35x Skill Damage + Infantry DEF boost"
+      },
+      "atkBonus": 12,
+      "defBonus": 16,
+      "skillMultiplier": 1.35
+    },
+    {
+      "id": "hero_2",
+      "sprite": "hero_2",
+      "rarity": "Epic",
+      "color": "#a855f7",
+      "name": {
+        "ar": "القائد خالد بن سيف",
+        "en": "Commander Khalid"
+      },
+      "specialty": {
+        "ar": "خبير الرماة والدفاع",
+        "en": "Archers & Defense Tactician"
+      },
+      "skillName": {
+        "ar": "عاصفة السهام",
+        "en": "Arrow Tempest"
+      },
+      "skillDesc": {
+        "ar": "كل 3 جولات: ضرر حرج 1.40× ضد صفوف المشاة",
+        "en": "Every 3 rounds: 1.40x Critical Volley vs Infantry"
+      },
+      "atkBonus": 15,
+      "defBonus": 10,
+      "skillMultiplier": 1.4
+    },
+    {
+      "id": "hero_3",
+      "sprite": "hero_3",
+      "rarity": "Rare",
+      "color": "#38bdf8",
+      "name": {
+        "ar": "قائد الفرسان طارق",
+        "en": "Cavalry Captain Tariq"
+      },
+      "specialty": {
+        "ar": "سيد الفرسان والغارات السريعة",
+        "en": "Cavalry & Blitz Raids"
+      },
+      "skillName": {
+        "ar": "غارة الصحراء",
+        "en": "Desert Charge"
+      },
+      "skillDesc": {
+        "ar": "كل 3 جولات: التفاف خاطف بضرر 1.32× وسرعة مسير +15%",
+        "en": "Every 3 rounds: 1.32x Flanking Strike + 15% March Speed"
+      },
+      "atkBonus": 14,
+      "defBonus": 9,
+      "skillMultiplier": 1.32
+    }
+  ],
+  "equipment": {
+    "slots": [
+      {
+        "id": "weapon",
+        "name": {
+          "ar": "سيف دمشقي",
+          "en": "Weapon"
+        },
+        "stat": "atkPct",
+        "base": 4
+      },
+      {
+        "id": "helmet",
+        "name": {
+          "ar": "خوذة ملكية",
+          "en": "Helmet"
+        },
+        "stat": "defPct",
+        "base": 4
+      },
+      {
+        "id": "armor",
+        "name": {
+          "ar": "درع مزخرف",
+          "en": "Armor"
+        },
+        "stat": "hpPct",
+        "base": 5
+      },
+      {
+        "id": "boots",
+        "name": {
+          "ar": "حذاء الفارس",
+          "en": "Boots"
+        },
+        "stat": "marchSpeedPct",
+        "base": 5
+      },
+      {
+        "id": "ring",
+        "name": {
+          "ar": "خاتم السلطان",
+          "en": "Ring"
+        },
+        "stat": "prodPct",
+        "base": 6
+      },
+      {
+        "id": "amulet",
+        "name": {
+          "ar": "تميمة النصر",
+          "en": "Amulet"
+        },
+        "stat": "buildSpeedPct",
+        "base": 6
+      }
+    ],
+    "tiers": [
+      {
+        "name": {
+          "ar": "عادي",
+          "en": "White"
+        },
+        "color": "#cbd5e1",
+        "multiplier": 1,
+        "materialCost": 2
+      },
+      {
+        "name": {
+          "ar": "ممتاز",
+          "en": "Green"
+        },
+        "color": "#4ade80",
+        "multiplier": 2,
+        "materialCost": 5
+      },
+      {
+        "name": {
+          "ar": "نادر",
+          "en": "Blue"
+        },
+        "color": "#38bdf8",
+        "multiplier": 3,
+        "materialCost": 10
+      },
+      {
+        "name": {
+          "ar": "ملحمي",
+          "en": "Purple"
+        },
+        "color": "#c084fc",
+        "multiplier": 4.5,
+        "materialCost": 18
+      },
+      {
+        "name": {
+          "ar": "أسطوري",
+          "en": "Orange"
+        },
+        "color": "#fb923c",
+        "multiplier": 6.5,
+        "materialCost": 30
+      },
+      {
+        "name": {
+          "ar": "ملكي ذهبي",
+          "en": "Gold"
+        },
+        "color": "#fbbf24",
+        "multiplier": 9,
+        "materialCost": 50
+      }
+    ]
+  },
+  "royalTitles": [
+    {
+      "id": "vizier",
+      "name": {
+        "ar": "الوزير الأعظم",
+        "en": "Grand Vizier"
+      },
+      "buff": {
+        "ar": "+15% سرعة البناء والبحث",
+        "en": "+15% Build & Research Speed"
+      }
+    },
+    {
+      "id": "marshal",
+      "name": {
+        "ar": "قائد الجيوش",
+        "en": "Marshal"
+      },
+      "buff": {
+        "ar": "+15% هجوم جميع القوات",
+        "en": "+15% All Troop Attack"
+      }
+    },
+    {
+      "id": "treasurer",
+      "name": {
+        "ar": "أمين الخزينة",
+        "en": "Royal Treasurer"
+      },
+      "buff": {
+        "ar": "+20% إنتاج وجمع الموارد",
+        "en": "+20% Resource Output & Gathering"
+      }
+    },
+    {
+      "id": "healer",
+      "name": {
+        "ar": "كبير الأطباء",
+        "en": "Chief Physician"
+      },
+      "buff": {
+        "ar": "+25% سرعة العلاج وسعة المستشفى",
+        "en": "+25% Healing Speed & Hospital Cap"
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "q1",
+      "phase": 1,
+      "text": {
+        "ar": "قم بترقية قصر الملك إلى المستوى 2",
+        "en": "Upgrade Royal Palace to Lv. 2"
+      },
+      "condition": {
+        "path": "buildings.palace",
+        "op": ">=",
+        "value": 2
+      },
+      "reward": {
+        "food": 4000,
+        "wood": 4000,
+        "gold": 150,
+        "exp": 300
+      }
+    },
+    {
+      "id": "q2",
+      "phase": 1,
+      "text": {
+        "ar": "درّب 100 جندي على الأقل في الثكنات",
+        "en": "Train at least 100 troops in Barracks"
+      },
+      "condition": {
+        "metric": "totalTroops",
+        "op": ">=",
+        "value": 220
+      },
+      "reward": {
+        "food": 5000,
+        "wood": 5000,
+        "gold": 150,
+        "exp": 350
+      },
+      "sourceNote": "النص الظاهر يذكر 100 جندي، لكن شرط التحقق البرمجي في الملف الأصلي هو إجمالي قوات >= 220."
+    },
+    {
+      "id": "q3",
+      "phase": 1,
+      "text": {
+        "ar": "انضم إلى تحالف أو أنشئ تحالفك الخاص",
+        "en": "Join or found an Alliance"
+      },
+      "condition": {
+        "path": "alliance.joined",
+        "op": "===",
+        "value": true
+      },
+      "reward": {
+        "food": 6000,
+        "wood": 6000,
+        "gold": 250,
+        "honor": 500,
+        "exp": 400
+      }
+    },
+    {
+      "id": "q4",
+      "phase": 1,
+      "text": {
+        "ar": "اهزم وحشاً في خريطة العالم",
+        "en": "Defeat a World Map Monster"
+      },
+      "condition": {
+        "path": "stats.monstersKilled",
+        "op": ">=",
+        "value": 1
+      },
+      "reward": {
+        "food": 8000,
+        "wood": 8000,
+        "iron": 2000,
+        "gold": 200,
+        "exp": 500
+      }
+    },
+    {
+      "id": "q5",
+      "phase": 2,
+      "text": {
+        "ar": "أكمل بحثاً تقنياً في الأكاديمية",
+        "en": "Complete any Academy Research"
+      },
+      "condition": {
+        "metric": "anyTechLevel",
+        "op": ">=",
+        "value": 1
+      },
+      "reward": {
+        "food": 10000,
+        "wood": 10000,
+        "iron": 3000,
+        "gold": 250,
+        "exp": 600
+      }
+    },
+    {
+      "id": "q6",
+      "phase": 2,
+      "text": {
+        "ar": "اصنع قطعة عتاد للسلطان في الحدادة",
+        "en": "Forge a piece of Lord Gear"
+      },
+      "condition": {
+        "metric": "anyGearTier",
+        "op": ">=",
+        "value": 0
+      },
+      "reward": {
+        "food": 12000,
+        "wood": 12000,
+        "iron": 4000,
+        "gold": 300,
+        "exp": 700
+      }
+    },
+    {
+      "id": "q7",
+      "phase": 3,
+      "text": {
+        "ar": "رقّي قصر الملك إلى المستوى 5",
+        "en": "Upgrade Royal Palace to Lv. 5"
+      },
+      "condition": {
+        "path": "buildings.palace",
+        "op": ">=",
+        "value": 5
+      },
+      "reward": {
+        "food": 25000,
+        "wood": 25000,
+        "iron": 10000,
+        "silver": 5000,
+        "gold": 500,
+        "exp": 1200
+      }
+    },
+    {
+      "id": "q8",
+      "phase": 3,
+      "text": {
+        "ar": "أطلق حشد تحالف أو اهزم قلعة عدو على الخريطة",
+        "en": "Defeat an Enemy Castle on the World Map"
+      },
+      "condition": {
+        "path": "stats.castlesDefeated",
+        "op": ">=",
+        "value": 1
+      },
+      "reward": {
+        "food": 35000,
+        "wood": 35000,
+        "iron": 15000,
+        "silver": 8000,
+        "gold": 600,
+        "exp": 1500
+      }
+    },
+    {
+      "id": "q9",
+      "phase": 4,
+      "text": {
+        "ar": "استولِ على العرش الملكي في قلب الخريطة لتصبح السلطان!",
+        "en": "Capture the Royal Throne at map center to be crowned Sultan!"
+      },
+      "condition": {
+        "path": "throne.owner",
+        "op": "===",
+        "value": "player"
+      },
+      "reward": {
+        "food": 100000,
+        "wood": 100000,
+        "iron": 50000,
+        "silver": 25000,
+        "gold": 2000,
+        "exp": 5000
+      }
+    }
+  ],
+  "startingState": {
+    "lord": {
+      "name": "السلطان المنصور",
+      "level": 1,
+      "exp": 0,
+      "talentPoints": 5,
+      "talents": {
+        "w_atk": 0,
+        "w_hp": 0,
+        "w_cap": 0,
+        "d_build": 0,
+        "d_res": 0,
+        "d_tech": 0,
+        "s_train": 0,
+        "s_hosp": 0
+      }
+    },
+    "resources": {
+      "food": 12000,
+      "wood": 12000,
+      "iron": 3500,
+      "silver": 1500,
+      "gold": 1200,
+      "honor": 400
+    },
+    "bag": {
+      "food_pack": 6,
+      "wood_pack": 6,
+      "iron_pack": 3,
+      "silver_pack": 2,
+      "speed_5m": 12,
+      "speed_15m": 5,
+      "speed_1h": 2,
+      "stamina_potion": 4,
+      "shield_8h": 2,
+      "vip_24h": 2
+    },
+    "materials": {
+      "leather": 8,
+      "bronze": 8,
+      "amber": 5,
+      "meteoric": 3
+    },
+    "gear": {
+      "weapon": -1,
+      "helmet": -1,
+      "armor": -1,
+      "boots": -1,
+      "ring": -1,
+      "amulet": -1
+    },
+    "heroes": {
+      "hero_1": {
+        "unlocked": true,
+        "level": 3,
+        "exp": 0
+      },
+      "hero_2": {
+        "unlocked": true,
+        "level": 2,
+        "exp": 0
+      },
+      "hero_3": {
+        "unlocked": true,
+        "level": 2,
+        "exp": 0
+      }
+    },
+    "buildingLevels": {
+      "palace": 1,
+      "wall": 1,
+      "academy": 1,
+      "barracks": 1,
+      "stables": 1,
+      "archery": 1,
+      "siege": 1,
+      "embassy": 1,
+      "warhall": 1,
+      "warehouse": 1,
+      "watchtower": 1,
+      "blacksmith": 1,
+      "market": 1,
+      "wishingwell": 1
+    },
+    "outerPlots": [
+      {
+        "id": 0,
+        "type": "farm",
+        "level": 2
+      },
+      {
+        "id": 1,
+        "type": "farm",
+        "level": 1
+      },
+      {
+        "id": 2,
+        "type": "sawmill",
+        "level": 2
+      },
+      {
+        "id": 3,
+        "type": "sawmill",
+        "level": 1
+      },
+      {
+        "id": 4,
+        "type": "tent",
+        "level": 1
+      },
+      {
+        "id": 5,
+        "type": "hospital",
+        "level": 1
+      },
+      {
+        "id": 6,
+        "type": "farm",
+        "level": 1
+      },
+      {
+        "id": 7,
+        "type": "sawmill",
+        "level": 1
+      },
+      {
+        "id": 8,
+        "type": null,
+        "level": 0
+      },
+      {
+        "id": 9,
+        "type": null,
+        "level": 0
+      },
+      {
+        "id": 10,
+        "type": null,
+        "level": 0
+      },
+      {
+        "id": 11,
+        "type": null,
+        "level": 0
+      },
+      {
+        "id": 12,
+        "type": null,
+        "level": 0
+      },
+      {
+        "id": 13,
+        "type": null,
+        "level": 0
+      },
+      {
+        "id": 14,
+        "type": null,
+        "level": 0
+      },
+      {
+        "id": 15,
+        "type": null,
+        "level": 0
+      }
+    ],
+    "troops": {
+      "inf_1": 60,
+      "cav_1": 35,
+      "arch_1": 45,
+      "siege_1": 15
+    },
+    "allianceDemo": {
+      "joined": false,
+      "name": "صقور الصحراء [SQR]",
+      "rank": 4,
+      "techLevel": 2,
+      "inTerritory": true,
+      "members": [
+        {
+          "name": "الأمير سيف الدين",
+          "power": 48500,
+          "rank": 5
+        },
+        {
+          "name": "السلطان المنصور",
+          "power": 0,
+          "rank": 4,
+          "isPlayer": true
+        },
+        {
+          "name": "القائد عمر",
+          "power": 34200,
+          "rank": 4
+        },
+        {
+          "name": "فارس النيل",
+          "power": 29100,
+          "rank": 3
+        },
+        {
+          "name": "أسد الشام",
+          "power": 24800,
+          "rank": 2
+        }
+      ],
+      "pendingHelps": 3
+    },
+    "throne": {
+      "owner": "npc",
+      "ownerName": {
+        "ar": "حامية العرش الملكي",
+        "en": "Royal Throne Garrison"
+      },
+      "activeTitle": null,
+      "garrisonPower": 18500
+    },
+    "stamina": 100,
+    "wishesLeft": 5
+  },
+  "worldEntities": [
+    {
+      "id": "player_city",
+      "type": "player",
+      "x": 380,
+      "y": 420,
+      "zone": 1,
+      "level": 1,
+      "name": {
+        "ar": "قلعتك الملكية",
+        "en": "Your Royal City"
+      }
+    },
+    {
+      "id": "royal_throne",
+      "type": "throne",
+      "x": 600,
+      "y": 600,
+      "zone": 3,
+      "level": 30,
+      "name": {
+        "ar": "العاصمة الملكية (العرش)",
+        "en": "Royal Capital (Throne)"
+      },
+      "troops": {
+        "inf_3": 240,
+        "cav_3": 160,
+        "arch_3": 200,
+        "siege_2": 60
+      }
+    },
+    {
+      "id": "turret_1",
+      "type": "turret",
+      "x": 545,
+      "y": 545,
+      "zone": 3,
+      "level": 25,
+      "name": {
+        "ar": "برج المنجنيق الشمالي",
+        "en": "North Catapult Turret"
+      },
+      "troops": {
+        "inf_2": 120,
+        "arch_2": 100
+      }
+    },
+    {
+      "id": "turret_2",
+      "type": "turret",
+      "x": 655,
+      "y": 545,
+      "zone": 3,
+      "level": 25,
+      "name": {
+        "ar": "برج المنجنيق الشرقي",
+        "en": "East Catapult Turret"
+      },
+      "troops": {
+        "cav_2": 110,
+        "arch_2": 100
+      }
+    },
+    {
+      "id": "turret_3",
+      "type": "turret",
+      "x": 545,
+      "y": 655,
+      "zone": 3,
+      "level": 25,
+      "name": {
+        "ar": "برج المنجنيق الغربي",
+        "en": "West Catapult Turret"
+      },
+      "troops": {
+        "inf_2": 120,
+        "cav_2": 90
+      }
+    },
+    {
+      "id": "turret_4",
+      "type": "turret",
+      "x": 655,
+      "y": 655,
+      "zone": 3,
+      "level": 25,
+      "name": {
+        "ar": "برج المنجنيق الجنوبي",
+        "en": "South Catapult Turret"
+      },
+      "troops": {
+        "inf_2": 110,
+        "siege_2": 50
+      }
+    },
+    {
+      "id": "m_1",
+      "type": "monster",
+      "x": 325,
+      "y": 385,
+      "zone": 1,
+      "level": 2,
+      "name": {
+        "ar": "قطاع طرق الصحراء",
+        "en": "Desert Bandits"
+      },
+      "troops": {
+        "inf_1": 35,
+        "cav_1": 20
+      }
+    },
+    {
+      "id": "m_2",
+      "type": "monster",
+      "x": 435,
+      "y": 370,
+      "zone": 1,
+      "level": 4,
+      "name": {
+        "ar": "طليعة الجيش الصليبي",
+        "en": "Crusader Vanguard"
+      },
+      "troops": {
+        "inf_1": 65,
+        "arch_1": 40
+      }
+    },
+    {
+      "id": "m_3",
+      "type": "monster",
+      "x": 340,
+      "y": 485,
+      "zone": 1,
+      "level": 7,
+      "name": {
+        "ar": "فرسان القلعة المتمردة",
+        "en": "Rogue Knights"
+      },
+      "troops": {
+        "cav_1": 85,
+        "inf_1": 65
+      }
+    },
+    {
+      "id": "r_1",
+      "type": "resource",
+      "resource": "food",
+      "amount": 12000,
+      "x": 350,
+      "y": 360,
+      "zone": 1,
+      "level": 2,
+      "name": {
+        "ar": "حقل قمح خصب",
+        "en": "Fertile Wheat Field"
+      }
+    },
+    {
+      "id": "r_2",
+      "type": "resource",
+      "resource": "wood",
+      "amount": 12000,
+      "x": 425,
+      "y": 460,
+      "zone": 1,
+      "level": 2,
+      "name": {
+        "ar": "واحة النخيل والأخشاب",
+        "en": "Palm Timber Oasis"
+      }
+    },
+    {
+      "id": "r_3",
+      "type": "resource",
+      "resource": "iron",
+      "amount": 8000,
+      "x": 455,
+      "y": 415,
+      "zone": 1,
+      "level": 3,
+      "name": {
+        "ar": "منجم حديد بري",
+        "en": "Wild Iron Vein"
+      }
+    },
+    {
+      "id": "e_1",
+      "type": "enemy_castle",
+      "x": 495,
+      "y": 455,
+      "zone": 2,
+      "level": 8,
+      "name": {
+        "ar": "قلعة البارون رينالد",
+        "en": "Baron Reynald Castle"
+      },
+      "troops": {
+        "inf_1": 110,
+        "cav_1": 70,
+        "arch_1": 80
+      },
+      "loot": {
+        "food": 18000,
+        "wood": 16000,
+        "iron": 6000,
+        "silver": 2500
+      }
+    },
+    {
+      "id": "e_2",
+      "type": "enemy_castle",
+      "x": 690,
+      "y": 460,
+      "zone": 2,
+      "level": 12,
+      "name": {
+        "ar": "حصن الذئب الرمادي",
+        "en": "Grey Wolf Fortress"
+      },
+      "troops": {
+        "inf_2": 140,
+        "cav_2": 100,
+        "arch_2": 120
+      },
+      "loot": {
+        "food": 32000,
+        "wood": 28000,
+        "iron": 12000,
+        "silver": 6000
+      }
+    },
+    {
+      "id": "m_4",
+      "type": "monster",
+      "x": 520,
+      "y": 380,
+      "zone": 2,
+      "level": 14,
+      "name": {
+        "ar": "الجيش الصليبي المدرع",
+        "en": "Armored Crusader Host"
+      },
+      "troops": {
+        "inf_2": 120,
+        "cav_2": 85,
+        "arch_2": 75
+      }
+    },
+    {
+      "id": "r_4",
+      "type": "resource",
+      "resource": "silver",
+      "amount": 14000,
+      "x": 490,
+      "y": 530,
+      "zone": 2,
+      "level": 5,
+      "name": {
+        "ar": "عرق فضة ملكي",
+        "en": "Royal Silver Deposit"
+      }
+    },
+    {
+      "id": "r_5",
+      "type": "resource",
+      "resource": "iron",
+      "amount": 22000,
+      "x": 680,
+      "y": 560,
+      "zone": 2,
+      "level": 6,
+      "name": {
+        "ar": "جبل الحديد النقي",
+        "en": "Pure Iron Mountain"
+      }
+    },
+    {
+      "id": "boss_1",
+      "type": "boss",
+      "x": 585,
+      "y": 490,
+      "zone": 3,
+      "level": 24,
+      "name": {
+        "ar": "تنين الرمال الأسطوري",
+        "en": "Ancient Sand Dragon"
+      },
+      "troops": {
+        "inf_3": 200,
+        "cav_3": 150,
+        "arch_3": 150
+      }
+    },
+    {
+      "id": "r_6",
+      "type": "resource",
+      "resource": "silver",
+      "amount": 30000,
+      "x": 675,
+      "y": 695,
+      "zone": 3,
+      "level": 8,
+      "name": {
+        "ar": "خزانة الكريستال والفضة",
+        "en": "Crystal Silver Vault"
+      }
+    }
+  ]
+}
